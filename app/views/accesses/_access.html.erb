@@ -1,26 +1,21 @@
-<div id="<%= dom_id access %>" class="w-full sm:w-auto my-5 space-y-5">
-  <div>
-    <strong class="block font-medium mb-1">Menu position:</strong>
-    <%= access.menu_position %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Login:</strong>
-    <%= access.login %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Password:</strong>
-    <%= access.password %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Auto login:</strong>
-    <%= access.auto_login %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">User:</strong>
-    <%= access.user_id %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">App:</strong>
-    <%= access.app_id %>
-  </div>
+<div id="<%= dom_id access %>" class="w-full my-4">
+  <dl class="details">
+    <dt>Menu position:</dt>
+    <dd><%= access.menu_position %></dd>
+
+    <dt>Login:</dt>
+    <dd><%= access.login %></dd>
+
+    <dt>Password:</dt>
+    <dd><%= access.password %></dd>
+
+    <dt>Auto login:</dt>
+    <dd><%= access.auto_login %></dd>
+
+    <dt>User:</dt>
+    <dd><%= access.user_id %></dd>
+
+    <dt>App:</dt>
+    <dd><%= access.app_id %></dd>
+  </dl>
 </div>
