@@ -1,82 +1,91 @@
-<div class="flex w-screen">
-  <div class="w-1/2 bg-[#333] p-5 ">
-    <h1 class="text-3xl text-white pb-10">Tramontana Dash
-      <%= link_to "ADD APP",
-                  new_app_path,
-                  {
-                    id: 'a',
-                    class: 'text-sm'
-                  } %>
-      <%= link_to "PROFILE",
-                  profile_path,
-                  {
-                    id: 'a',
-                    class: 'text-sm'
-                  } %>
+<div class="min-h-screen flex flex-col gap-3 p-3">
+  <header class="statusbar">
+    <h1 class="statusbar">
+      <span>Tramontana Dash</span>
+      <span class="text-sm">
+        <%= link_to "ADD APP", new_app_path, id: "a" %>
+        <%= link_to "PROFILE", profile_path, id: "p" %>
+      </span>
     </h1>
-    
-    <% @accesses.each_with_index do |access,i| %>
+    <span id="today"></span>
+    <span class="dim"><%= Current.user.email %></span>
+  </header>
 
-      <div class="w-full flex pb-5"
-           data-controller="dashboard"
-           data-dashboard-id-value="<%= access.id %>"
-           data-dashboard-url-value="<%= access.app.url %>"
-           data-dashboard-login-value="<%= access.login || access.app.global_login %>"
-           data-dashboard-password-value="<%= access.password || access.app.global_password %>"
-           data-dashboard-app-value="<%= access.auto_login %>" >
-        
-        <a id="<%= i %>" href='#'
-                class="w-1/3 bg-black p-3 m-1 rounded-sm text-white cursor-pointer text-left"
-                data-action="click->dashboard#send">
-          <%= i %>. <%= access.app.name %>
-        </a>
+  <div class="grid gap-3 items-start lg:grid-cols-2">
+    <section>
+      <div class="panel-tab">Applications</div>
 
-        
-        <div class="w-1/3 pl-5 pt-3 m-1 text-white">
-          <%= access.app.description %>
+      <nav class="panel">
+        <% @accesses.each_with_index do |access,i| %>
+          <div class="menu-row"
+               data-controller="dashboard"
+               data-dashboard-id-value="<%= access.id %>"
+               data-dashboard-url-value="<%= access.app.url %>"
+               data-dashboard-login-value="<%= access.login || access.app.global_login %>"
+               data-dashboard-password-value="<%= access.password || access.app.global_password %>"
+               data-dashboard-app-value="<%= access.auto_login %>" >
+
+            <a id="<%= i %>" href='#'
+               class="menu-key"
+               data-action="click->dashboard#send">
+              <%= i %>. <%= access.app.name %>
+            </a>
+
+            <div class="menu-desc">
+              <%= access.app.description %>
+            </div>
+
+            <div class="menu-actions">
+              <%= link_to "EDIT APP", edit_app_path(access.app), id: "edit#{i}" %> /
+              <%= link_to "ACCESS", edit_access_path(access), id: "access#{i}" %> /
+              <%= button_to "DEL", access.app,
+                            method: :delete,
+                            class: "btn-link", id: "del#{i}",
+                            form: {style: 'display:inline-block;'},
+                            data: { turbo_confirm: "Are you sure?" } %>
+            </div>
+          </div>
+        <% end %>
+
+        <% if @accesses.empty? %>
+          <p class="dim">No applications yet. Press A to add one.</p>
+        <% end %>
+
+        <div class="menu-row mt-4">
+          <%= link_to "X. Log Out",
+                      Current.session,
+                      {
+                        id: 'x',
+                        class: "menu-key",
+                        "data-turbo-method": :delete
+                      } %>
+          <div class="menu-desc">Logout of Dash</div>
+          <div></div>
         </div>
 
-        <div class="text-sm w-1/3 pl-5 pt-3 m-1 text-white">          
-          <%= link_to "EDIT APP", edit_app_path(access.app), id: "edit#{i}" %> / 
-          <%= link_to "ACCESS", edit_access_path(access), id: "access#{i}" %> /
-          <%= button_to "DEL", access.app,
-                        method: :delete,
-                        class: "cursor-pointer", id: "del#{i}",
-                        form: {style: 'display:inline-block;'},
-                        data: { turbo_confirm: "Are you sure?" } %>
+        <p class="dim mt-4 mb-0 px-[0.5ch]">Press a key to select <span class="cursor"></span></p>
+      </nav>
+    </section>
+
+    <div class="flex flex-col gap-3">
+      <section class="panel flex items-start justify-between gap-4">
+        <div>
+          <div class="text-5xl font-bold" id="clock"></div>
+          <div class="mt-3" id="weather"></div>
         </div>
-      </div>
-      
-    <% end %>
 
-    <div class="w-full flex">
-      <%= link_to "X. Log Out",
-                  Current.session,
-                  {
-                    id: 'x',
-                    class: "w-1/3 bg-black p-3 m-1 rounded-sm text-white",
-                    "data-turbo-method": :delete
-                  } %>
-    
-      <div class="w-2/3 pl-4 pt-3 m-1 text-white">Logout of Dash</div>
-    </div>
-    
-  </div>
-  <div class="w-1/2">
-    <div class="float-right p-5">
-      <img src="tramontana_logo.png" alt="logo" width="130" />
+        <div class="logo-phosphor shrink-0" style="--logo: url('/tramontana_logo.png')">
+          <img src="/tramontana_logo.png" alt="Tramontana Commercial Accountants" width="110" />
+        </div>
+      </section>
 
+      <section class="panel">
+        <form class="flex gap-2 m-0" action="https://www.google.com/search" method="get">
+          <input class="mt-0" type="text" name="q" placeholder="Google Search" aria-label="Google Search">
+          <button class="btn-primary" type="submit">Search</button>
+        </form>
+      </section>
     </div>
-
-    <div class="pt-100 w-full text-center">
-      <form action="https://www.google.com/search" method="get">
-        <input class=" w-1/2 bg-white p-2" type="text" name="q" placeholder="Google Search">
-        <button class="bg-green-500 p-2" type="submit">Search</button>
-      </form>
-    </div>
-    
-    <div class="text-5xl pt-30 w-full text-center" id="clock"></div>
-    <div class="text-2xl pt-10 w-full text-center" id="weather"></div>
   </div>
 </div>
 
@@ -90,13 +99,13 @@
    const data = await res.json();
    const w = data.current_weather;
    document.getElementById("weather").innerHTML =
-     `🌤 Melbourne: ${w.temperature}°C, wind ${w.windspeed} km/h`;
+     `Melbourne: ${w.temperature}°C, wind ${w.windspeed} km/h`;
  }
 
  loadWeather();
 
  setInterval(loadWeather, 10 * 60 * 1000); // refresh every 10 minutes
- 
+
  // --------------------------------------------------------------------------------
  // Update Clock
  function updateClock() {
@@ -104,9 +113,15 @@
    const timeString = now.toLocaleTimeString();
    const clock = document.getElementById('clock');
    if (clock != null) {
-     clock.innerText = timeString;  
+     clock.innerText = timeString;
    }
-   
+
+   // Status line date, terminal style: 16-Dec-2026
+   const today = document.getElementById('today');
+   if (today != null) {
+     const month = now.toLocaleString('en-AU', { month: 'short' });
+     today.innerText = `${String(now.getDate()).padStart(2, '0')}-${month}-${now.getFullYear()}`;
+   }
  }
  setInterval(updateClock, 1000);
  updateClock();
@@ -114,7 +129,11 @@
 
  // Hotkey function for links (1, 2, 3)
  document.addEventListener('keydown', function(event) {
-   document.getElementById(event.key).click();
+   // Typing in the search box (or any field) is not a menu selection.
+   if (event.target.closest('input, select, textarea')) return;
+   if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+   const target = document.getElementById(event.key);
+   if (target != null) target.click();
  });
 </script>
-
