@@ -1,14 +1,14 @@
-<p style="color: red"><%= alert %></p>
+<p class="flash flash-alert" id="alert"><%= alert %></p>
 
 <%= form_with(url: two_factor_authentication_challenge_recovery_codes_path) do |form| %>
-  <div>
+  <div class="form-row">
     <%= form.label :code do %>
       <h1>OK, enter one of your recovery codes below:</h1>
     <% end %>
     <%= form.text_field :code, autofocus: true, required: true, autocomplete: :off %>
   </div>
 
-  <div>
+  <div class="actions">
     <%= form.submit "Continue" %>
   </div>
 <% end %>

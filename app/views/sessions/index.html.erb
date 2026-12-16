@@ -1,10 +1,10 @@
-<p style="color: green"><%= notice %></p>
+<p class="flash" id="notice"><%= notice %></p>
 
 <h1>Devices & Sessions</h1>
 
 <div id="sessions">
   <% @sessions.each do |session| %>
-    <div id="<%= dom_id session %>">
+    <div id="<%= dom_id session %>" class="panel my-3">
       <p>
         <strong>User Agent:</strong>
         <%= session.user_agent %>
@@ -20,14 +20,10 @@
         <%= session.created_at %>
       </p>
 
-    </div>
-    <p>
       <%= button_to "Log out", session, method: :delete %>
-    </p>
+    </div>
   <% end %>
 </div>
-
-<br>
 
 <div>
   <%= link_to "Back", root_path %>

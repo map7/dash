@@ -1,4 +1,4 @@
-<p style="color: red"><%= alert %></p>
+<p class="flash flash-alert" id="alert"><%= alert %></p>
 
 <% if Current.user.verified? %>
   <h1>Change your email</h1>
@@ -10,7 +10,7 @@
 
 <%= form_with(url: identity_email_path, method: :patch) do |form| %>
   <% if @user.errors.any? %>
-    <div style="color: red">
+    <div id="error_explanation" class="flash flash-alert">
       <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
 
       <ul>
@@ -21,17 +21,17 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :email, "New email", style: "display: block" %>
+  <div class="form-row">
+    <%= form.label :email, "New email" %>
     <%= form.email_field :email, required: true, autofocus: true %>
   </div>
 
-  <div>
-    <%= form.label :password_challenge, style: "display: block" %>
+  <div class="form-row">
+    <%= form.label :password_challenge %>
     <%= form.password_field :password_challenge, required: true, autocomplete: "current-password" %>
   </div>
 
-  <div>
+  <div class="actions">
     <%= form.submit "Save changes" %>
   </div>
 <% end %>
